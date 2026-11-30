@@ -14,6 +14,8 @@ Screenshots already in AppScreens are listed by `list_assets`.
 
 ## Send the upload form
 
+Before `create_asset_upload`, measure the final file after any saving, editing or conversion, for example with `wc -c < "capture file.png"`. Set `sizeBytes` to that byte count, not a guess, rounded KB, base64 length or multipart request length. This is the upload maximum; a smaller valid file is accepted and its actual size is saved.
+
 POST the returned form to `upload.url` with curl:
 
 ```sh
@@ -26,10 +28,10 @@ curl --fail-with-body --silent --show-error \
 ```
 
 - Add one `--form-string` per entry in `upload.fields`, in the returned order, with every value exactly as returned, including the policy and signature. `--form-string` sends a value literally. Never use `-F` or `--form` for a field, because curl reads a value starting with `@` or `<` as a local file.
-- Put the file last, as the same file whose MIME type and byte count you declared. Let curl set the multipart boundary; do not set a `Content-Type` header or send only `key` and `file`.
+- Put the file last, using the final file you measured and the declared MIME type. Let curl set the multipart boundary; do not set a `Content-Type` header or send only `key` and `file`.
 - curl exits unsuccessfully and shows the response on rejection. Only call `complete_asset_upload` after it succeeds. Do not print or share the signed fields.
 
-If the client blocks the upload host, follow [blocked uploads](#if-the-client-blocks-the-upload). An error the host or relay returns, such as a Storage XML error or an AppScreens error code, means the form was rejected: fix the reported problem and retry the same intent through the same URL while it is valid; create a new intent if it has expired. Do not change the file's bytes, declared size or MIME type during a retry.
+If the client blocks the upload host, follow [blocked uploads](#if-the-client-blocks-the-upload). An error the host or relay returns, such as a Storage XML error or an AppScreens error code, means the form was rejected. For `EntityTooLarge` or `ASSET_SIZE_MISMATCH` reporting a file larger than the declared maximum, create a fresh intent with the final file's measured byte count and a new idempotency key; use all fields from that new response. Do not retry an undersized intent or guess a larger count. Otherwise fix the reported form problem and retry the same intent through the same URL while it is valid; create a new intent if it has expired. Keep the file and MIME type unchanged during a retry.
 
 ## If the client blocks the upload
 
