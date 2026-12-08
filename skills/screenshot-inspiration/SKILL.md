@@ -31,6 +31,8 @@ If the user wants to rebuild a specific design from **Create with Agent** or an 
 
 **With AppScreens connected**, call `search_inspiration` with the same filters (`store`, `country`, `category`, `device`, `assetKind`, `limit`), then look at the openings with `get_inspiration_images`; thumbnails are enough. Each app has a `storeUrl` and its screenshots in store order (`position` 1 is the first). The result's `dataAsOf` is when the catalogue was built, and it already leaves out AppScreens' own example app.
 
+Use `screenshotCount`, when returned, for the full selected set; search previews can show only its opening screens. Send at most nine positions or catalogue URLs per image call, batching larger sets in order. `iphone-duo` selects one preferred display, inner when available otherwise outer; use separate `iphone-duo-inner` and `iphone-duo-outer` references when both are needed. Correct validation errors before retrying. If an exact set is unavailable, explain the available alternatives and ask which to inspect, or request the reference images.
+
 **Otherwise**, read the public JSON. AppScreens publishes the catalogue without an account or key. Request a few apps, not the whole gallery:
 
 ```
