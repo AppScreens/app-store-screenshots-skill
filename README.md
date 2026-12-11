@@ -4,6 +4,8 @@ Turn your real app captures into editable App Store and Google Play screenshots 
 
 The pack also includes focused skills for inspiration, listing audits, A/B test planning and release preparation. The descriptions below explain which need an AppScreens connection and which can help before you connect.
 
+These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a screenshot-inspiration brief.
+
 ## Why AppScreens
 
 <!-- why:start -->
@@ -25,7 +27,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 ## Skills in this pack
 
 <!-- skills:start -->
-Pack version 0.8.41.
+Pack version 0.8.42.
 
 | Skill | What it does | AppScreens connection | Try |
 |---|---|---|---|

@@ -1,8 +1,8 @@
 {
   "name": "appscreens",
   "displayName": "AppScreens",
-  "version": "0.8.41",
-  "description": "Create editable App Store and Google Play screenshots from real app captures: templates, benefit-led copy, visual iteration, localization, validated exports and approved store uploads. Includes inspiration, screenshot audits, A/B test planning and release preparation.",
+  "version": "0.8.42",
+  "description": "Create editable App Store and Google Play screenshots from real app captures: templates, benefit-led copy, visual iteration, localization, validated exports and approved store uploads. Includes inspiration, screenshot audits, A/B test planning and release preparation. These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a screenshot-inspiration brief.",
   "author": {
     "name": "AppScreens",
     "url": "https://appscreens.com"
