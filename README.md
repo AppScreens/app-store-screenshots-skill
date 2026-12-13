@@ -27,7 +27,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 ## Skills in this pack
 
 <!-- skills:start -->
-Pack version 0.8.42.
+Pack version 0.8.43.
 
 | Skill | What it does | AppScreens connection | Try |
 |---|---|---|---|
@@ -73,6 +73,19 @@ For a later release:
 For a fuller first prompt based on a listing or template you like, use the [prompt builder](https://appscreens.com/developers/connect#starters).
 
 Never paste API keys or store credentials into chat. Save any pending editor changes before the agent edits. The same project can stay open while agent saves appear in the editor. Preserve returned IDs and revision checks.
+
+### What the connected tools can change
+
+Depending on your account, plan and the access you approve, the AppScreens MCP server's tools can:
+
+- **Publish to your store listings:** upload screenshots to App Store Connect and Google Play, add, replace or clear listing text, and create Apple custom product pages, product page tests and draft releases. Some changes, such as listing text, can appear on your live store page without a new release.
+- **Delete:** AppScreens projects (with no restore through the connection), unused uploaded images and store localizations. Deleting an Apple version localization also deletes its screenshots and app previews.
+- **Change access:** link a store credential already saved in your AppScreens account to one of your apps.
+- **Overwrite:** edit, replace or restore saved projects and images, and cancel running work. Version history keeps earlier project versions.
+- **Email you:** AppScreens may email your account address about exports, uploads, draft releases and new connections. The tools cannot send arbitrary emails or messages to other recipients.
+- **Payments:** return a link to the plans page. The tools cannot buy, change or cancel a plan.
+
+Before any store upload, listing change, draft release, product page or deletion, the agent must show you the proposed change and get your approval. The tools cannot upload app binaries, submit apps for review or publish app releases.
 
 ## Data handling
 
