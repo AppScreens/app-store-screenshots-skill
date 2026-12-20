@@ -45,7 +45,7 @@ This needs AppScreens connected with store access. Never ask for store credentia
 2. **Read it:** `get_store_metadata`. Say what's missing or out of date for the release in each language, such as an empty What's New, text that still describes the old version, or a device with no screenshots.
 3. **Text:** `preview_store_metadata`, show the differences, get a yes, then `apply_store_metadata` with the `previewId`. To reuse text from another version or track, start with `prepare_store_metadata_copy`.
 4. **A new version or draft release:** `preview_store_release`, then `create_store_release` after a yes. It uses a build or artifact already uploaded; it never uploads binaries, submits or starts a rollout.
-5. **Screenshots:** `preview_store_screenshot_deployment`, a yes, `deploy_store_screenshots`, then poll `get_deployment`.
+5. **Screenshots:** run `preview_store_screenshot_deployment` and show the app, store, listing, languages, sizes, image count and Replace or Append choice. Then call `deploy_store_screenshots` with the same inputs: the client's permission prompt for the upload is the approval, so do not ask for a separate yes. Only if you know tool calls in this session run without asking, get a yes in chat instead. Stop if the upload is refused, and preview again if the files, destination, placement or Replace choice changes. Then poll `get_deployment` and report the result.
 
 Finish with what changed and what's left for the owner: submit for review, then release or roll out.
 

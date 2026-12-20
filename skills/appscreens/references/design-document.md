@@ -103,6 +103,7 @@ Read `get_design_contract` with the component and the top-level property you nee
 
 - **Award laurels, caption badges and quote bubbles:** Text decoration. Use an Image element for supplied badge artwork.
 - **Frameless app UI:** Device with frame set to none. Assign a real capture.
+- **Angled device or screenshot:** For a physical device, set the Device's `frame` to the angle; `full` is front-facing. For a Custom frame or Screenshot, keep `dynamic` or `none` and set `screenAngle`. Read `get_design_contract` with component device and property frame for each angle's editor name and view.
 - **Background that flows across pages:** The project panoramic background (`background.set` scope `project`): a gradient, a waves or gradient library image, or one image made at `get_project_backgrounds` `panorama.imageSize`. Clear page paints that cover it. Page Shapes or Images placed to meet at page edges only line up at the output size they were drawn for.
 - **One element that crosses a page edge:** Place it on one page and use `element.continue` for the matching half.
 - **Plain accent shapes:** Use a native Shape so size, colour and rotation remain editable.
