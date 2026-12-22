@@ -74,7 +74,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 | Stage | From scratch | With AppScreens | Tools |
 |---|---|---|---|
 | Ideas | Browse store pages one at a time | Current screenshots of thousands of top apps, by category and market, to look at and compare | `search_inspiration`, `get_inspiration_images` |
-| Starting point | A blank canvas | 190+ designed templates, a blank project or an existing design | `list_templates`, `create_project` |
+| Starting point | A blank canvas | 200+ designed templates, a blank project or an existing design | `list_templates`, `create_project` |
 | Sizes | Look up and track every size, device frame and safe area each store accepts | Every App Store and Google Play screenshot size, Google Play feature graphics, Apple product page header and search artwork, and In-App Event media, checked before export | `list_render_targets`, `validate_export` |
 | Design | Layout code to write and keep working | Edits saved to a project that can be watched live, adjusted in the editor and restored from version history | `apply_project_changes`, `replace_project_text`, `restore_project_version` |
 | Languages | Translate, refit every caption, and handle right-to-left text and fonts for each script | 88 languages, including right-to-left, with automatic translation that uses the app's context, or translations you write | `translate_project`, `set_project_translations` |

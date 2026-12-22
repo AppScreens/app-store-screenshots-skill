@@ -1,8 +1,59 @@
-# AppScreens Skills for App Store and Google Play Screenshots
+# App Store Screenshots Skill and MCP Server for Claude, Codex and Cursor
 
-Turn your real app captures into editable App Store and Google Play screenshots with [AppScreens](https://appscreens.com). Start from a brief, repository, template or existing project; develop the screenshot story, inspect actual renders, then localize and deliver the approved result through MCP. Keep the same editable project for the next release.
+Turn real app captures into editable App Store and Google Play screenshots with [AppScreens](https://appscreens.com/app-store-screenshots-mcp). Your agent designs the set, shows you previews, translates it and exports the sizes each store needs. Open the same project in the AppScreens editor to make changes yourself.
 
-The pack also includes focused skills for inspiration, listing audits, A/B test planning and release preparation. The descriptions below explain which need an AppScreens connection and which can help before you connect.
+![Four iPhone screenshots for Chapterly, a demo audiobook app, made in AppScreens](https://appscreens.com/assets/images/features/agent-examples/chapterly/four-iphone-pages.webp)
+
+In Claude Code, install the skills and the MCP connection together:
+
+```text
+/plugin marketplace add AppScreens/app-store-screenshots-skill
+/plugin install appscreens@appscreens
+```
+
+In Codex, Cursor and other agents, install the skills, then connect the MCP server below:
+
+```bash
+npx skills add AppScreens/app-store-screenshots-skill
+```
+
+## Connect the MCP server
+
+AppScreens is a hosted server, so there is nothing to run yourself. Add this URL to your client and choose Streamable HTTP:
+
+```text
+https://api.appscreens.com/mcp
+```
+
+Your client opens AppScreens in the browser, where you sign in and approve access. For a client without OAuth, use a scoped key from Account > API Access. Never paste API keys or store credentials into chat.
+
+- [Setup for every client](https://appscreens.com/developers/connect)
+- [REST API for scripts and CI](https://appscreens.com/developers/connect#rest-connection)
+- [MCP tool reference](https://appscreens.com/developers/reference)
+
+## What your agent can do
+
+- Create a project from a template or design reference and place your real app captures in device frames.
+- Edit captions, fonts, colors, backgrounds and layout while every layer stays editable.
+- Render previews and check the set as an App Store or Google Play listing.
+- Translate captions and export the sizes each store needs.
+- Upload approved screenshots and listing text to App Store Connect and Google Play.
+
+AppScreens does not capture app screens, upload app binaries or submit apps for review.
+
+## Try these prompts
+
+- Use these five iPhone captures to create an editable App Store set. Show me a preview before exporting.
+- Replace the checkout screen in my saved project. Keep the layout and show me the updated Google Play listing.
+- Translate the captions into German and check for clipped text. Show me the English and German previews side by side.
+
+For a fuller first prompt based on a listing or template you like, use the [prompt builder](https://appscreens.com/developers/connect#starters).
+
+## Plans
+
+Inspiration, audits, A/B test plans and release copy work without an account. Creating screenshots needs an AppScreens sign-in.
+
+Free covers one project of up to 5 screenshots, exported at full resolution when the design uses no Pro features. Paid plans add Pro design features, translations and direct uploads to both stores. See [pricing](https://appscreens.com/pricing).
 
 These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a screenshot-inspiration brief.
 
@@ -14,7 +65,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 | Stage | From scratch | With AppScreens |
 |---|---|---|
 | Ideas | Browse store pages one at a time | Current screenshots of thousands of top apps, by category and market, to look at and compare |
-| Starting point | A blank canvas | 190+ designed templates, a blank project or an existing design |
+| Starting point | A blank canvas | 200+ designed templates, a blank project or an existing design |
 | Sizes | Look up and track every size, device frame and safe area each store accepts | Every App Store and Google Play screenshot size, Google Play feature graphics, Apple product page header and search artwork, and In-App Event media, checked before export |
 | Design | Layout code to write and keep working | Edits saved to a project that can be watched live, adjusted in the editor and restored from version history |
 | Languages | Translate, refit every caption, and handle right-to-left text and fonts for each script | 88 languages, including right-to-left, with automatic translation that uses the app's context, or translations you write |
@@ -27,7 +78,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 ## Skills in this pack
 
 <!-- skills:start -->
-Pack version 0.8.47.
+Pack version 0.8.50.
 
 | Skill | What it does | AppScreens connection | Try |
 |---|---|---|---|
@@ -39,42 +90,9 @@ Pack version 0.8.47.
 | [Prepare my store listing for release](skills/app-release-prep/SKILL.md) (`app-release-prep`) | Draft release notes and listing copy, stage approved screenshots, and leave the store draft ready for your review. | Drafts copy from a changelog without an account. Applying approved changes needs AppScreens connected to your store. | Use our 2.4 changelog to draft What’s New, update the subtitle, and show me what’s missing from the store draft. |
 <!-- skills:end -->
 
-The pack has one version, in `.claude-plugin/plugin.json`. Installed plugins update when it changes.
+Installed plugins update when the pack version changes. If you install a skill folder by hand, keep its `references/` folder with it.
 
-## Status
-
-This is the public distribution repository. Repository access does not enable the AppScreens API or any gated capability. Connect to `https://api.appscreens.com/mcp` and check the connected service's actual capabilities before starting work.
-
-## The Create app store screenshots skill
-
-- Find and select existing screenshots in the repository you authorize.
-- Upload selected images securely and match them to device frames using AppScreens' shared rules.
-- Create screenshot projects from templates and apply reviewed, benefit-led headlines.
-- Localize text and imagery, inspect visual previews and export approved results.
-- Where enabled, upload approved screenshots to App Store Connect and Google Play, create Apple product page optimization tests and custom product pages, and apply reviewed store metadata changes or draft release records.
-
-The client model writes copy. Translations come from the client model or AppScreens' automatic translation. AppScreens provides structured changes and rendering. The skill does not capture app screens, upload app binaries, submit apps for review or publish store releases.
-
-## Use the skill
-
-1. Add the AppScreens MCP server, `https://api.appscreens.com/mcp`, to your client. The client opens AppScreens in the browser to sign in with OAuth and approve access. Account > MCP Access shows the exact steps per client.
-2. Install the pack. In Claude Code: `/plugin install appscreens --marketplace AppScreens/app-store-screenshots-skill`, or `/plugin marketplace add AppScreens/app-store-screenshots-skill` and then `/plugin install appscreens@appscreens`. Other clients: install any skill folder under `skills/` using your client's supported skill mechanism. The plugin's connection (`.mcp.json`) uses the same OAuth sign-in. Keep `references/` alongside a manual skill installation.
-   - For scripts and CI, see the [REST API connection guide](https://appscreens.com/developers/connect#rest-connection).
-3. Begin with a read-only connection check, then use a disposable project for the first write workflow.
-
-Example request:
-
-> Use my app brief and screenshots to create an editable App Store and Google Play screenshot set that explains the app's main benefits. Show me suitable templates, the proposed sequence and a rendered preview. Once I approve the result, validate the selected store sizes and export a ZIP.
-
-For a later release:
-
-> Update my existing AppScreens project for this feature release. Keep the design, replace the changed captures and captions, and show me what changed before export.
-
-For a fuller first prompt based on a listing or template you like, use the [prompt builder](https://appscreens.com/developers/connect#starters).
-
-Never paste API keys or store credentials into chat. Save any pending editor changes before the agent edits. The same project can stay open while agent saves appear in the editor. Preserve returned IDs and revision checks.
-
-### What the connected tools can change
+## What the connected tools can change
 
 Depending on your account, plan and the access you approve, the AppScreens MCP server's tools can:
 
@@ -115,11 +133,3 @@ The [AppScreens Skills License](LICENSE) permits personal and internal adaptatio
 including work for your clients. It restricts redistribution, resale and use of these materials in competing
 products. It does not license AppScreens' application or service assets and does not claim your screenshot output.
 Read the license for the complete permissions and exceptions. This is not an open-source license.
-
-## Maintenance
-
-This repository is a publishing copy. The source of truth remains the skill folders under `skills/` plus the approved `skills/publication/` manifests in the AppScreens application project. Make changes there and use its `skills` publishing package to update this repository. The website download and this repository use the same skill source files. Do not maintain a second editable copy here.
-
-`server.json` is publication-ready metadata only. Pushing this public repository does not publish AppScreens to the official MCP Registry or enable any service capability. Publishing under the `com.appscreens` namespace requires the owner to verify `appscreens.com` with the registry (DNS TXT record) and requires `https://api.appscreens.com/mcp` to be publicly reachable first.
-
-No application source, API credentials, internal deployment configuration or customer content belongs in this repository. See [LICENSE](LICENSE) for the skill distribution license.

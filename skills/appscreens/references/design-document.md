@@ -30,6 +30,8 @@ For media, use `position` for alignment; `location.anchor` is retained legacy me
 
 Set a title or subtitle outline with `text.set_style` or on the matching text block in a design document. Use a solid `strokeColor` and set `strokeWidth` as a fraction of the fitted font size (`0.04` is 4%). The base-language outline applies to every translation. Set the width to zero or clear the colour to turn it off. For hollow letters, set the text block's fill `color` to a solid colour with alpha zero using `element.update` or a design document.
 
+For captions in capitals, keep the words in normal case and use `text.set_style` with `settings: {textCase: "upper"}` on the base-language title or subtitle, or on its design document text block. Every translation follows, and `"original"` draws the text as typed again.
+
 Use the contract's shared numeric limits for geometry, shadows, highlights and stroke widths. In fractional layouts, positions range from -5 to 5 and dimensions from 0 to 5; pixel layouts retain their separate absolute bounds. New title/subtitle text is limited to 250 characters across all runs, excluding its final Quill newline, and 500 runs per block. Existing longer text is preserved when unchanged; supply a shorter replacement with `text.set` rather than expecting an import to truncate it. Translation writes follow the same caption limit.
 
 Changing a shape to a line through `element.update` applies the editor's visible stroke defaults. Setting a shape stroke or image border adds the editor's default width when it was zero or unset. Supply an explicit width in the same change to override that default. Full design-document imports keep the styles explicitly supplied rather than applying these action defaults.
