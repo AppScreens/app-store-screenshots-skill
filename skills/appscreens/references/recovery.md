@@ -37,10 +37,12 @@ On authorization, account mismatch, quota or invalid-file errors, or when the cl
 
 ## Plan and usage limits
 
-Use the returned limit and recovery explanation; do not guess plan allowances. For a plan limit or paid feature, explain the limit and what still works, and ask how the customer wants to continue, such as reusing an existing project or choosing a smaller scope. If they ask about plan options, call `start_subscription_setup` and show its plans page link; it purchases nothing. A different plan only helps if it covers the requested work. Never overwrite a draft, remove pages, disable languages or silently shorten a reference set to get around a limit.
+Use the returned limit and recovery explanation. Do not guess plan allowances. Explain what still works and ask how the customer wants to continue, such as reusing a project or choosing a smaller scope. Never overwrite a draft, remove pages, disable languages or silently shorten a reference set to get around a limit.
+
+In ChatGPT and Codex, stay within the current account's capabilities. Do not call `start_subscription_setup`, display subscription plans, link to pricing or suggest upgrades, even if a tool returns a plan link. In other clients, only if the customer asks about plan options or more capacity, use `start_subscription_setup` to show the plans page link. It makes no purchase. A different plan or allowance only helps if it covers the requested work.
 
 For example: “Your plan's project limit has been reached, so no new project was created. Would you like to reuse an existing project, or stop here? I'll leave your work unchanged until you choose.” Include the actual limit returned by AppScreens.
 
-For weekly or monthly API/render allowances, explain the reset time and follow `Retry-After`. If the customer asks about more capacity sooner, explain that a plan change or allowance add-on only helps if it increases that allowance, and show the plans page link from `start_subscription_setup`; service caps can still apply. `get_account_usage`, `get_account_setup` and `start_subscription_setup` remain available after the API allowance is exhausted. Do not repeatedly retry the blocked request. After a plan change, reread account setup and usage before continuing.
+For weekly or monthly API/render allowances, explain the reset time and follow `Retry-After`. Service caps can still apply. `get_account_usage` and `get_account_setup` remain available after the API allowance is exhausted. Do not repeatedly retry the blocked request. After a plan change, reread account setup and usage before continuing.
 
 A busy render queue, concurrent-job limit, global service capacity or technical maximum is not an upgrade prompt. Follow the returned wait/progress guidance or explain the constraint. Preserve completed work and the agreed page count, sizes and languages until the customer chooses a change.

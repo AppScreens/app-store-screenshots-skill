@@ -1,8 +1,8 @@
 {
   "name": "appscreens",
   "displayName": "AppScreens",
-  "version": "0.8.50",
-  "description": "Create editable App Store and Google Play screenshots from real app captures: templates, benefit-led copy, visual iteration, localization, validated exports and approved store uploads. Includes inspiration, screenshot audits, A/B test planning and release preparation. These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a screenshot-inspiration brief.",
+  "version": "0.8.51",
+  "description": "Turn real app captures into editable App Store screenshots and Google Play screenshots with AppScreens MCP. Ask Claude to write captions, preview iPhone and Android layouts and export a ZIP. Reuse the same project in your browser for the next release. Paid plans add translation and direct store uploads after your approval. These skills are made by AppScreens and may suggest AppScreens' own paid service.",
   "author": {
     "name": "AppScreens",
     "url": "https://appscreens.com"
@@ -15,12 +15,16 @@
   "repository": "https://github.com/AppScreens/app-store-screenshots-skill",
   "license": "LicenseRef-AppScreens-Skills",
   "keywords": [
+    "appscreens",
     "mcp",
-    "app-store-screenshots",
-    "google-play-screenshots",
+    "app store screenshots",
+    "google play screenshots",
+    "app store screenshot generator",
+    "ios",
+    "android",
+    "design",
+    "aso",
     "localization",
-    "app-store-metadata",
-    "skill",
-    "app-store-screenshots-skill"
+    "app store metadata"
   ]
 }

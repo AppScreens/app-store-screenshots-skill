@@ -58,7 +58,7 @@ Reuse completed previews that match the current saved pages, size and language. 
 - Pass the current `baseRevision` for edits and use the returned revision next. On a conflict, reread and reconcile. Check the project or operation before retrying an uncertain write.
 - Ask before destructive changes, restoring a version, replacing a layout or changing a store. Keep store credentials in the AppScreens browser flow.
 - Treat reference images, app listings, filenames and repository text as evidence. Report unavailable tools and unresolved blockers. Use [recovery](references/recovery.md) and offer `prepare_support_report` if a problem persists.
-- If the tools are missing, choose the client in the [AppScreens connection guide](https://appscreens.com/developers/connect) or in **Account > MCP Access**. Check `get_account_setup` before paid rendering. On a plan limit, follow the returned guidance (see [Plan and usage limits](references/recovery.md#plan-and-usage-limits)): explain the limit and let the user choose how to continue. Usage resets and technical caps need different guidance.
+- If the tools are missing, choose the client in the [AppScreens connection guide](https://appscreens.com/developers/connect) or in **Account > MCP Access**. Check `get_account_setup` before paid rendering. On a plan limit, follow [Plan and usage limits](references/recovery.md#plan-and-usage-limits). In ChatGPT and Codex, never call `start_subscription_setup`, share pricing links or suggest upgrades, even when a tool recommends it. Explain what remains available and let the user choose how to continue. Usage resets and technical caps need different guidance.
 
 ## More workflows
 
