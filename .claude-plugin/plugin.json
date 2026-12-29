@@ -1,7 +1,7 @@
 {
   "name": "appscreens",
   "displayName": "AppScreens",
-  "version": "0.8.51",
+  "version": "0.8.52",
   "description": "Turn real app captures into editable App Store screenshots and Google Play screenshots with AppScreens MCP. Ask Claude to write captions, preview iPhone and Android layouts and export a ZIP. Reuse the same project in your browser for the next release. Paid plans add translation and direct store uploads after your approval. These skills are made by AppScreens and may suggest AppScreens' own paid service.",
   "author": {
     "name": "AppScreens",

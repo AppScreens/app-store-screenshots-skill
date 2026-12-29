@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "appscreens",
+  "version": "0.8.52",
+  "description": "These skills from AppScreens let Copilot audit App Store and Google Play screenshots, find examples in your category, plan A/B tests and draft release notes and store copy from commits without an AppScreens account. Connect your account to AppScreens MCP to turn real app captures into editable screenshots, preview layouts and export a ZIP, with translation and approved store uploads on paid plans.",
+  "author": {
+    "name": "AppScreens",
+    "url": "https://appscreens.com"
+  },
+  "homepage": "https://appscreens.com/developers/connect",
+  "repository": "https://github.com/AppScreens/app-store-screenshots-skill",
+  "license": "LicenseRef-AppScreens-Skills",
+  "keywords": [
+    "appscreens",
+    "mcp",
+    "app store screenshots",
+    "google play screenshots",
+    "app store screenshot generator",
+    "ios",
+    "android",
+    "design",
+    "aso",
+    "localization",
+    "app store metadata"
+  ]
+}
