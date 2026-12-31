@@ -1,4 +1,4 @@
-# App Store Screenshots Skill and MCP Server for Claude, Codex and Cursor
+# App Store Screenshots Skill and MCP Server for Claude, Codex, Cursor and GitHub Copilot
 
 Turn real app captures into editable App Store and Google Play screenshots with [AppScreens](https://appscreens.com/app-store-screenshots-mcp). Your agent designs the set, shows you previews, translates it and exports the sizes each store needs. Open the same project in the AppScreens editor to make changes yourself.
 
@@ -10,6 +10,15 @@ In Claude Code, install the skills and the MCP connection together:
 /plugin marketplace add AppScreens/app-store-screenshots-skill
 /plugin install appscreens@appscreens
 ```
+
+In GitHub Copilot CLI, install the skills and MCP connection together:
+
+```bash
+copilot plugin marketplace add AppScreens/app-store-screenshots-skill
+copilot plugin install appscreens@appscreens
+```
+
+Already installed the plugin? [Sign in through your existing connection](https://appscreens.com/developers/connect#client-setup) if prompted. Skip the manual server setup below.
 
 In Codex, Cursor and other agents, install the skills, then connect the MCP server below:
 
@@ -78,7 +87,7 @@ Store screenshots look like an image task, but shipping them is a pipeline: idea
 ## Skills in this pack
 
 <!-- skills:start -->
-Pack version 0.8.52.
+Pack version 0.8.53.
 
 | Skill | What it does | AppScreens connection | Try |
 |---|---|---|---|
